@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Patient List</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        h1 {
+            margin: 0;
+        }
+
+        .upload-button {
+            padding: 10px 15px;
+            background-color: #007bff;
+            color: white;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            border-radius: 5px;
+            text-decoration: none;
+        }
+
+        .upload-button:hover {
+            background-color: #0056b3;
+        }
+
+        .success { 
+            background-color: #d4edda; 
+            color: #155724; 
+            padding: 10px; 
+            border-left: 5px solid #28a745;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+
+        .warning { 
+            background-color: #fff3cd; 
+            color: #856404; 
+            padding: 10px; 
+            border-left: 5px solid #ffc107;
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+
+        .error { 
+            background-color:rgb(252, 74, 74); 
+            color: white; 
+            padding: 10px; 
+            border-left: 5px solid rgb(255, 0, 0);
+            margin-bottom: 10px;
+            width: fit-content;
+        }
+
+        .table-container {
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        table {
+            border-collapse: collapse;
+            width: 70%; /* Adjust width as needed */
+        }
+
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+        }
+
+        th {
+            background-color: #f2f2f2;
+        }
+
+        .no-data-message {
+            font-size: 18px;
+            color: #555;
+            text-align: center;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+<body>
+    {% if messages %}
+        {% for message in messages %}
+            <p class="{{ message.tags }}">{{ message }}</p>
+        {% endfor %}
+    {% endif %}
+    
+    <div class="header-container">
+        <h1>Patient Records</h1>
+        <a href="{% url 'upload' %}" class="upload-button">Upload File</a>
+    </div>
+
+    {% if visits %}
+        <div class="table-container">
+            <table>
+                <thead>
+                    <tr>
+                        <th>MR Number</th>
+                        <th>Name</th>
+                        <th>Visit Date</th>
+                        <th>Reason</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for visit in visits %}
+                        <tr>
+                            <td>{{ visit.patient.mr_number }}</td>
+                            <td>{{ visit.patient.first_name }} {{ visit.patient.last_name }}</td>
+                            <td>{{ visit.date }}</td>
+                            <td>{{ visit.reason }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <p class="no-data-message">No data available. Click on the "Upload File" button to upload patient records.</p>
+    {% endif %}
+</body>
+</html>
